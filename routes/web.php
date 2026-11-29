@@ -2,8 +2,54 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/app', function() {
+    return view('layout.app');
+});
+
+Route::prefix('login')->group(function() {
+    Route::get('/', function() {
+        return view('login');
+    });
+
+    Route::post('/', function() {
+        //
+//        return redirect()->route('conferences.list'); //conference list
+    });
+
+});
+
+Route::post('/logout', function() {
+    return view ('conferences.conference');
+});
+
+Route::prefix('conferences')->group(function() {
+    Route::get('/', function() {
+        return view('layout.app');
+    });
+
+    Route::get('/create', function() {
+        return view('form');
+    });
+
+    Route::post('/create', function() {
+       return view('conferences.conference');
+
+    });
+
+    Route::prefix('/edit')->group(function() {
+
+        Route::patch('/{id}', function() {
+//            return view ('conferences.conference');
+        });
+
+        Route::post('/{id}', function() {
+//            return view('conferences.conference');
+        });
+
+        Route::delete('/{id}', function() {
+
+        });
+    });
 });
 
 Route::get('/test', function() {
