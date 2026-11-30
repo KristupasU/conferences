@@ -36,10 +36,8 @@ Route::prefix('conferences')->group(function() {
         return view('conferences.create');
     });
 
-    Route::post('/create/', function() {
+    Route::post('/create/', [ConferenceController::class, 'store']);
 
-        //return conference/{id} naujai sukurto
-    });
     Route::get('/{id}', [ConferenceController::class, 'show'])->whereNumber('id');
 
     Route::prefix('/edit')->group(function() {
