@@ -8,12 +8,11 @@ Route::get('/app', function() {
 
 Route::prefix('login')->group(function() {
     Route::get('/', function() {
-        return view('login');
+        return view('auth.login');
     });
 
     Route::post('/', function() {
-        //
-//        return redirect()->route('conferences.list'); //conference list
+        //return redirect()->route('conferences.list'); //conference list
     });
 
 });
@@ -24,11 +23,11 @@ Route::post('/logout', function() {
 
 Route::prefix('conferences')->group(function() {
     Route::get('/', function() {
-        return view('layout.app');
+        return view('conferences.list');
     });
 
     Route::get('/create', function() {
-        return view('form');
+        return view('conferences.conference');
     });
 
     Route::post('/create', function() {
