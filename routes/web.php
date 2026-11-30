@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ConferenceController;
 
 Route::get('/app', function() {
     return view('layout.app');
@@ -12,7 +13,7 @@ Route::prefix('login')->group(function() {
     });
 
     Route::post('/', function() {
-        //return redirect()->route('conferences.list'); //conference list
+
     });
 
 });
@@ -21,10 +22,12 @@ Route::post('/logout', function() {
     return view ('conferences.conference');
 });
 
+Route::get('/list', [ConferenceController::class, 'index']);
+
 Route::prefix('conferences')->group(function() {
-    Route::get('/', function() {
-        return view('conferences.list');
-    });
+    Route::get('/', [ConferenceController::class, 'index']);
+
+    Route::get('/{id}', [ConferenceController::class, 'show']);
 
     Route::get('/create', function() {
         return view('conferences.conference');
