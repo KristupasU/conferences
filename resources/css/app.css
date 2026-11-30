@@ -43,3 +43,10 @@ h1 {
     text-align: center;
 }
 
+.card-title a {
+    text-decoration: none;
+}
+
+.card-title a:hover {
+    text-decoration: underline;
+}

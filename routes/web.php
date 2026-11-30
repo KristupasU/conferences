@@ -7,6 +7,10 @@ Route::get('/app', function() {
     return view('layout.app');
 });
 
+Route::get('/', function() {
+    return view('layout.test');
+});
+
 Route::prefix('login')->group(function() {
     Route::get('/', function() {
         return view('auth.login');
@@ -27,16 +31,16 @@ Route::get('/list', [ConferenceController::class, 'index']);
 Route::prefix('conferences')->group(function() {
     Route::get('/', [ConferenceController::class, 'index']);
 
-    Route::get('/{id}', [ConferenceController::class, 'show']);
 
     Route::get('/create', function() {
-        return view('conferences.conference');
+        return view('conferences.create');
     });
 
-    Route::post('/create', function() {
-       return view('conferences.conference');
+    Route::post('/create/', function() {
 
+        //return conference/{id} naujai sukurto
     });
+    Route::get('/{id}', [ConferenceController::class, 'show'])->whereNumber('id');
 
     Route::prefix('/edit')->group(function() {
 

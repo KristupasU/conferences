@@ -28,7 +28,9 @@
 
     <div>
         @yield('login-form')
+        @yield('create-form')
     </div>
+
 
 </body>
 </html>
