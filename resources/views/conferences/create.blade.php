@@ -27,7 +27,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Starting date</label>
-                        <input type="date" name="start_date" class="form-control">
+                        <input type="date" name="start_date" class="form-control datepicker">
                     </div>
 
                     <div class="mb-3">
@@ -37,7 +37,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">End date</label>
-                        <input type="date" name="end_date" class="form-control">
+                        <input type="date" name="end_date" class="form-control datepicker">
                     </div>
 
                     <div class="mb-3">
