@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ConferenceRequest;
 use App\Models\Conference;
 use Illuminate\Database\Eloquent\Model;
-
 use Illuminate\Http\Request;
 
 class ConferenceController extends Controller
@@ -14,17 +14,18 @@ class ConferenceController extends Controller
         return view('conferences.list', compact('conferences'));
     }
 
-    public function store(Request $request)
+    public function store(ConferenceRequest $request)
     {
-        $startTime = $request->start_date . ' ' . $request->start_time;
-        $endTime = $request->end_date . ' ' . $request->end_time;
+        $data = $request->validated();
+
+        $data->user_id = auth()->id();
 
         $conference = Conference::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'location' => $request->location,
-            'start_time' => $startTime,
-            'end_time' => $endTime,
+            'title' => $data['title'],
+            'description' => $data['description'],
+            'location' => $data['location'],
+            'start_time' => $data['start_date'] . ' ' . $data['start_time'],
+            'end_time' => $data['end_date'] . ' ' . $data['end_time'],
             'user_id' => auth()->id()
         ]);
 

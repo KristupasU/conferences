@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ConferenceController;
+use App\Http\Controllers\AuthenticationController;
 
 Route::get('/app', function() {
     return view('layout.app');
@@ -14,17 +15,13 @@ Route::get('/', function() {
 Route::prefix('login')->group(function() {
     Route::get('/', function() {
         return view('auth.login');
-    });
+    })->name('login');
 
-    Route::post('/', function() {
-
-    });
+    Route::post('/', [AuthenticationController::class, 'login'])->name('login.submit');
 
 });
 
-Route::post('/logout', function() {
-    return view ('conferences.conference');
-});
+Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logout.submit');
 
 Route::get('/list', [ConferenceController::class, 'index']);
 
@@ -40,17 +37,17 @@ Route::prefix('conferences')->group(function() {
 
     Route::get('/{id}', [ConferenceController::class, 'show'])->whereNumber('id');
 
-    Route::prefix('/edit')->group(function() {
+    Route::prefix('/{id}')->whereNumber('id')->group(function() {
 
-        Route::patch('/{id}', function() {
+        Route::patch('/edit', function() {
 //            return view ('conferences.conference');
         });
 
-        Route::post('/{id}', function() {
+        Route::post('/create', function() {
 //            return view('conferences.conference');
         });
 
-        Route::delete('/{id}', function() {
+        Route::delete('/', function() {
 
         });
     });

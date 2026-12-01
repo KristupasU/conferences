@@ -12,14 +12,24 @@
 <body>
 
     <nav>
+
         <a href="/conferences"
            class="{{ request()->is('conferences', 'list') ? 'active' : '' }}">List</a> |
 
-        <a href="/conferences/create"
-           class="{{ request()->is('conferences/create') ? 'active' : '' }}">Create</a> |
+        @guest
+            <a href="/login"
+               class="{{ request()->is('login') ? 'active' : '' }}">Login</a> |
+        @endguest
 
-        <a href="/login"
-           class="{{ request()->is('login') ? 'active' : '' }}">Login</a> |
+        @auth
+            <a href="/conferences/create"
+               class="{{ request()->is('conferences/create') ? 'active' : '' }}">Create</a> |
+
+            <form  method="post" action="{{ route('logout.submit') }}" style="display:inline;">
+                @csrf
+                <button type="submit" style="color:white">Logout</button>
+            </form>
+        @endauth
     </nav>
 
     <main>
