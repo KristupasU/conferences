@@ -13,7 +13,7 @@
 
     <nav>
         <a href="/conferences"
-           class="{{ request()->is('conferences') ? 'active' : '' }}">List</a> |
+           class="{{ request()->is('conferences', 'list') ? 'active' : '' }}">List</a> |
 
         <a href="/conferences/create"
            class="{{ request()->is('conferences/create') ? 'active' : '' }}">Create</a> |

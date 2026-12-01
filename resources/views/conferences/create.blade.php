@@ -17,11 +17,11 @@
 
                     <div class="mb-3">
                         <label class="form-label">Description</label>
-                        <input type="text" name="description" class="form-control">
+                        <textarea name="description" class="form-control"></textarea>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Location</label>
+                        <label class="form-label">City</label>
                         <input type="text" name="location" class="form-control">
                     </div>
 
