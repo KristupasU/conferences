@@ -20,11 +20,10 @@
                     </p>
 
                     <hr>
-
-                    <p class="text-muted mb-0"> Date
-                        {{ $conference->start_time->format('Y-m-d H:i') }}
+                    <p class="text-muted mb-0">
+                        Starting: {{ $conference->start_time->format('Y/m/d H:i') }} <br>
+                        Ending: {{ $conference->end_time->format('Y/m/d H:i') }}
                     </p>
-
                     <hr>
 
                     @auth

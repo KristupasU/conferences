@@ -45,7 +45,7 @@ Route::prefix('conferences')->group(function () {
 
         Route::patch('/', [ConferenceController::class, 'update'])->whereNumber('id')->middleware('auth');
 
-        Route::delete('/', [ConferenceController::class, 'destroy'])->whereNumber('id')->middleware('auth');
+        Route::delete('/edit', [ConferenceController::class, 'destroy'])->whereNumber('id')->middleware('auth');
     });
 });
 
