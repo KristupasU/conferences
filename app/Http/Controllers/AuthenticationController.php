@@ -21,8 +21,8 @@ class AuthenticationController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Invalid email or password.',
-        ]);
+            'login' => 'Email or password is incorrect.',
+        ])->withInput($request->only('email'));
     }
 
     public function logout(Request $request) {
