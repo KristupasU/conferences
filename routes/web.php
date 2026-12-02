@@ -4,16 +4,17 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ConferenceController;
 use App\Http\Controllers\AuthenticationController;
 
-Route::get('/app', function() {
+Route::get('/app', function () {
     return view('layout.app');
 });
 
-Route::get('/', function() {
-    return view('layout.test');
-});
+//Route::get('/', function() {
+//    return view('layout.test');
+//});
 
-Route::prefix('login')->group(function() {
-    Route::get('/', function() {
+Route::prefix('login')->group(function () {
+
+    Route::get('/', function () {
         return view('auth.login');
     })->name('login');
 
@@ -25,34 +26,29 @@ Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logou
 
 Route::get('/list', [ConferenceController::class, 'index']);
 
-Route::prefix('conferences')->group(function() {
+
+Route::prefix('conferences')->group(function () {
+
     Route::get('/', [ConferenceController::class, 'index']);
 
-
-    Route::get('/create', function() {
+    Route::get('/create', function () {
         return view('conferences.create');
-    });
+    })->middleware('auth');
 
-    Route::post('/create/', [ConferenceController::class, 'store']);
+    Route::post('/create/', [ConferenceController::class, 'store'])->middleware('auth');
 
-    Route::get('/{id}', [ConferenceController::class, 'show'])->whereNumber('id');
+    Route::get('/{id}', [ConferenceController::class, 'show'])->whereNumber('id')->middleware('auth');
 
-    Route::prefix('/{id}')->whereNumber('id')->group(function() {
+    Route::prefix('/{id}')->group(function () {
 
-        Route::patch('/edit', function() {
-//            return view ('conferences.conference');
-        });
+        Route::get('/edit', [ConferenceController::class, 'edit'])->whereNumber('id')->middleware('auth');
 
-        Route::post('/create', function() {
-//            return view('conferences.conference');
-        });
+        Route::patch('/', [ConferenceController::class, 'update'])->whereNumber('id')->middleware('auth');
 
-        Route::delete('/', function() {
-
-        });
+        Route::delete('/', [ConferenceController::class, 'destroy'])->whereNumber('id')->middleware('auth');
     });
 });
 
-Route::get('/test', function() {
+Route::get('/egg', function () {
     return view('layout.test');
 });

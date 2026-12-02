@@ -60,3 +60,19 @@ nav button {
 nav button:hover {
     background-color: #333333;
 }
+
+.conference-btn {
+    background-color: #FF5722;
+    color: white;
+    border: 1px solid #E64A19;
+    border-radius: 5px;
+    padding: 8px 18px;
+    cursor: pointer;
+    margin-right: 5px;
+    font: inherit;
+}
+
+.conference-btn:hover {
+    background-color: #E64A19;
+    border-color: #BF360C;
+}

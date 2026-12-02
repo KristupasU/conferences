@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['title', 'description', 'location', 'start_time', 'end_time'])]
+#[Fillable(['title', 'description', 'location', 'start_time', 'end_time', 'user_id'])]
 
 class Conference extends Model
 {

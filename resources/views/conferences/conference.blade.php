@@ -16,7 +16,7 @@
                     </p>
 
                     <p class="card-text">
-                        <strong>Location:</strong> {{ $conference->location }}
+                        Location: {{ $conference->location }}
                     </p>
 
                     <hr>
@@ -24,6 +24,27 @@
                     <p class="text-muted mb-0"> Date
                         {{ $conference->start_time->format('Y-m-d H:i') }}
                     </p>
+
+                    <hr>
+
+                    @auth
+                        <div>
+                            <form action="{{ url('/conferences/' . $conference->id . '/edit') }}"
+                                  method="GET" class="d-inline">
+
+                                <button type="submit" class="conference-btn">Edit</button>
+                            </form>
+
+                            <form action="{{ url('/conferences/' . $conference->id) }}"
+                                  method="post" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="conference-btn"
+                                        onclick="return confirm('Delete this conference?')">Delete</button>
+                            </form>
+                        </div>
+                    @endauth
+
                 </div>
             </div>
         </div>

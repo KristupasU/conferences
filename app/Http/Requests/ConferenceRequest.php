@@ -13,7 +13,7 @@ class ConferenceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return auth()->check();
     }
 
     /**
@@ -38,8 +38,15 @@ class ConferenceRequest extends FormRequest
 
         return [
             function (Validator $validator) {
-                $start = $this->start_date. ' ' . $this->start_time;
-                $end = $this->end_date. ' ' . $this->end_time;
+                $start = $this->start_date . ' ' . $this->start_time;
+                $end = $this->end_date . ' ' . $this->end_time;
+
+                if ($end <= $start) {
+                    $validator->errors()->add(
+                        'end_date',
+                        'The end date must be after the start date.'
+                    );
+                }
             }
         ];
     }

@@ -41,6 +41,5 @@
         @yield('create-form')
     </div>
 
-
 </body>
 </html>

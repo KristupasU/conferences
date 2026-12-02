@@ -18,15 +18,13 @@ class ConferenceController extends Controller
     {
         $data = $request->validated();
 
-        $data->user_id = auth()->id();
-
         $conference = Conference::create([
             'title' => $data['title'],
             'description' => $data['description'],
             'location' => $data['location'],
             'start_time' => $data['start_date'] . ' ' . $data['start_time'],
             'end_time' => $data['end_date'] . ' ' . $data['end_time'],
-            'user_id' => auth()->id()
+            'user_id' => auth()->id(),
         ]);
 
         return redirect('/conferences/' . $conference->id);
@@ -35,6 +33,30 @@ class ConferenceController extends Controller
     public function show($id) {
         $conference = Conference::findOrFail($id);
         return view('conferences.conference', compact('conference'));
+    }
+
+    public function edit($id) {
+        $conference = Conference::findOrFail($id);
+        return view('conferences.edit', compact('conference'));
+    }
+
+    public function update(ConferenceRequest $request, $id) {
+        $conference = Conference::findOrFail($id);
+        $data = $request->validated();
+
+        $data['start_time'] = $data['start_date'] . ' ' . $data['start_time'];
+        $data['end_time'] = $data['end_date'] . ' ' . $data['end_time'];
+
+        $conference->update($data);
+
+        return redirect('/conferences/' . $id);
+    }
+
+    public function destroy($id) {
+        $conference = Conference::findOrFail($id);
+        $conference->delete();
+
+        return redirect('/conferences');
     }
 }
 

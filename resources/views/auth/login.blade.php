@@ -17,7 +17,9 @@
                         <label class="form-label">Password</label>
                         <input type="password" name="password" class="form-control" required>
                     </div>
+                    @error
 
+                    @enderror
                     <button type="submit" class="btn btn-primary">Login</button>
                 </form>
 
