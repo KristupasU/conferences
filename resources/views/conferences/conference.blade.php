@@ -1,4 +1,6 @@
+
 @extends('layout.app')
+
 @section('content')
     <div class="row justify-content-center mb-4 mt-4">
         <div class="col-md-8 col-lg-6">
@@ -16,14 +18,19 @@
                     </p>
 
                     <p class="card-text">
-                        Location: {{ $conference->location }}
+                        {{ __('messages.location') }}: {{ $conference->location }}
                     </p>
 
                     <hr>
+
                     <p class="text-muted mb-0">
-                        Starting: {{ $conference->start_time->format('Y/m/d H:i') }} <br>
-                        Ending: {{ $conference->end_time->format('Y/m/d H:i') }}
+                        {{ __('messages.starting') }}:
+                        {{ $conference->start_time->format('Y/m/d H:i') }} <br>
+
+                        {{ __('messages.ending') }}:
+                        {{ $conference->end_time->format('Y/m/d H:i') }}
                     </p>
+
                     <hr>
 
                     @auth
@@ -31,15 +38,20 @@
                             <form action="{{ url('/conferences/' . $conference->id . '/edit') }}"
                                   method="GET" class="d-inline">
 
-                                <button type="submit" class="conference-btn">Edit</button>
+                                <button type="submit" class="conference-btn">
+                                    {{ __('messages.edit') }}
+                                </button>
                             </form>
 
                             <form action="{{ url('/conferences/' . $conference->id) }}"
-                                  method="post" class="d-inline">
+                                  method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
+
                                 <button type="submit" class="conference-btn"
-                                        onclick="return confirm('Delete this conference?')">Delete</button>
+                                        onclick="return confirm('{{ __('messages.delete_confirmation') }}')">
+                                    {{ __('messages.delete') }}
+                                </button>
                             </form>
                         </div>
                     @endauth
@@ -47,5 +59,5 @@
                 </div>
             </div>
         </div>
-    </div>]
+    </div>
 @endsection
